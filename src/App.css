@@ -22,7 +22,7 @@ input:focus {
   outline: none;
 }
 
-.app {
+.mainlayout {
   display: flex;
   min-height: 100vh;
 }
@@ -43,15 +43,51 @@ input:focus {
   margin: 5px;
   flex-shrink: 0;
 }
-
+.side_bar a,
+.side_bar a:visited{
+  color: inherit;
+  text-decoration: underline;
+}
 .icons {
-  font-size: small;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: 10px 20px;
-  cursor: pointer;
-  margin-bottom: 5px;
+    font-size: small;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-bottom: 5px;
+
+    /* Remove default anchor styles */
+    text-decoration: none;
+    color: white;
+
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+/* Visited links */
+.icons:visited {
+    color: white;
+}
+
+/* Hover effect */
+.icons:hover {
+    background-color: #33375c;
+    color: white;
+}
+
+/* Active page */
+.icons.active {
+    background-color: #5141a5;
+    color: white;
+}
+
+/* Remove underline in every state */
+.icons:link,
+.icons:visited,
+.icons:hover,
+.icons:active {
+    text-decoration: none;
 }
 
 /* hero holds header on top and herocard below, beside sidebar */
@@ -75,6 +111,7 @@ input:focus {
   align-items: center;
   justify-content: space-between;
   min-height: 70px;
+  cursor: pointer;
 }
 
 .location-box {

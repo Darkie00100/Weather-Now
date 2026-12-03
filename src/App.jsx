@@ -1,24 +1,36 @@
-import "./App.css";
-import Sidebar from "./components/sidebar.comp.jsx";
-import Header from "./components/header.comp.jsx";
-import Herocard from "./components/maincard.comp.jsx";
-
+import { Routes, Route } from "react-router-dom";
+import "./App.css"
+import MainLayout from "./components/MainLayout.comp";
+import Dashboard from "./pages/dashboard.page";
+import AirQuality from "./pages/airQuality.page"
+import Calendar from "./pages/calender.page"
+import Charts from "./pages/chart.page"
+import Maps from "./pages/maps.page"
+import SavedLocations from "./pages/saved.page"
+import Settings from "./pages/settings.page"
 function App() {
-  return (
-    <div className="app">
-      <div className="navside">
-        <Sidebar />
-      </div>
+    return (
+        <Routes>
+            <Route element={<MainLayout />}>
 
-      <div className="hero">
-        <Header />
-        <Herocard />
-       
-      </div>
-      
-    </div>
-    
-  );
+                <Route path="/" element={<Dashboard />} />
+
+                <Route path="/maps" element={<Maps />} />
+
+                <Route path="/charts" element={<Charts />} />
+
+                <Route path="/saved" element={<SavedLocations />} />
+
+                <Route path="/calendar" element={<Calendar />} />
+
+                <Route path="/air-quality" element={<AirQuality />} />
+
+                <Route path="/settings" element={<Settings />} />
+
+            </Route>
+        </Routes>
+
+    );
 }
 
 export default App;
