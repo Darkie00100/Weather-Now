@@ -1,0 +1,8 @@
+.weather-chart-card {
+  width: 380px;
+  height: 250px;
+  padding: 16px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background: #33375c
+}

@@ -1,0 +1,103 @@
+.maincard{
+    color: white;
+    background-color: #1c1f37;
+    width:1000px;
+    height: 600px;
+    max-width: 100%;
+    margin-top: 25px;
+    border-radius: 50px;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: space-between;
+}
+.leftcard{
+    padding-left: 25px;
+}
+.clody-sun{
+    font-size: 100px;
+    margin: 0;
+    padding-left:20px ;
+}
+
+.temp{
+    font-size: 75px;
+    margin: 0;
+
+}
+
+.location{
+    font-size: 25px;
+}
+
+.wind{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.leftcard>hr{
+    border: none;
+    width: 300px;
+  border-top: 1px solid gainsboro;
+  margin: 12px 0;
+
+}
+.dateTime{
+      margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    
+}
+.date{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.time{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.rightcard{
+    margin-top: 50px;
+      margin-bottom: 30px;
+    padding-right: 50px;
+    padding-left: 50px;
+    justify-content: flex-end;
+        border: none;
+        width: 500;
+  border-left: 1px solid #33375c;
+      /* border-left: 1px solid gainsboro; */
+    /* 33375c */
+}
+.chart{
+ margin: 10px;
+ border-bottom: 1px solid gainsboro;
+ height: 350px;
+  margin: 25px 0;
+}
+
+.weather-details{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+}
+.visibility{
+    width: 100%;
+    padding-right: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.humid,
+.windspeed,
+.pressure
+ {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
