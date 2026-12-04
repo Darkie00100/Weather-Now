@@ -36,3 +36,8 @@
   background: #4f558a;
   border-radius: 999px;
 }
+.peak,
+.low{
+  
+  color: #f8fafc;
+}

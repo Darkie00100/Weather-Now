@@ -23,6 +23,7 @@ function getTempByHour(data, targetHour) {
   const match = data.find((item) => item.time === targetHour);
   return match ? match.temp : null;
 }
+ 
 
 export default function Charts() {
   const now = new Date();
@@ -30,12 +31,31 @@ export default function Charts() {
   const currentHour = getFormattedHour(hour);
   const currentTemp = getTempByHour(hourlyData, currentHour);
 
+  const maxtemp = Math.max(...hourlyData.map(item=>item.temp))
+ const peakhourobj = hourlyData.find(item=>item.temp===maxtemp)
+ const peakhour = peakhourobj.time;
+
+  const mintemp = Math.min(...hourlyData.map(item=>item.temp))
+ const lowhourobj = hourlyData.find(item=>item.temp===mintemp)
+ const lowhour = lowhourobj.time;
+
   return (
     <div className="chart_Box">
-      <h1>
+      <div className="chart-header">
+        <h1>
         {currentHour ?? "--"}: {currentTemp !== null ? `${currentTemp}°C` : "--"}
       </h1>
-
+      
+      </div>
+        <div className="peak">
+        <p>Peak hour:{peakhour}</p>
+        <p>Temp:{maxtemp} </p>
+      </div>
+      <div className="low">
+        <p>Low hour:{lowhour}</p>
+        <p>Temp:{mintemp} </p>
+      </div>
+     
       <div className="chart-page">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
