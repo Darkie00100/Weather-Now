@@ -1,0 +1,38 @@
+.chart_Box {
+  width: 100%;
+  max-width: 982px;
+  padding: 20px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background: #33375c;
+  overflow-x: auto;
+}
+
+.chart_Box h1 {
+  margin: 0 0 16px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: 0.02em;
+}
+
+.chart-page {
+  width: 100%;
+  min-width: 950px;
+  height: 460px;
+}
+
+/* Optional subtle dark scrollbar when viewport is narrower than 950px */
+.chart_Box::-webkit-scrollbar {
+  height: 6px;
+}
+
+.chart_Box::-webkit-scrollbar-track {
+  background: #1c1f37;
+  border-radius: 999px;
+}
+
+.chart_Box::-webkit-scrollbar-thumb {
+  background: #4f558a;
+  border-radius: 999px;
+}
