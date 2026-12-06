@@ -1,7 +1,11 @@
-export default function Calender(){
+import CalendarGrid from "../components/calender.comp.jsx";
+import "../CSS/calender.page.css";
+
+export default function CalendarPage() {
     return (
-        <div className="calender">
-            <h1>calender</h1>
+        <div className="main_cal">
+            <h1>Weather Calendar</h1>
+            <CalendarGrid />
         </div>
-    )
+    );
 }
