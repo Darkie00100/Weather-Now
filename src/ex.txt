@@ -1,0 +1,118 @@
+import "../CSS/airquality.page.css";
+
+import {
+  Data,
+  pollutants,
+  aqiLevels,
+  weeklyAQI,
+} from "../data/airquality.data";
+
+import { Leaf, MapPin } from "lucide-react";
+import React, { useMemo } from "react";
+import Chart from "react-apexcharts";
+
+function getAqiColor(aqi, status, levels) {
+  const byStatus = levels.find(
+    (item) => item.level.toLowerCase() === String(status || "").toLowerCase()
+  );
+  if (byStatus) return byStatus.color;
+
+  if (aqi <= 50) return "#22C55E";
+  if (aqi <= 100) return "#EAB308";
+  if (aqi <= 150) return "#F97316";
+  if (aqi <= 200) return "#EF4444";
+  if (aqi <= 300) return "#A855F7";
+  return "#7F1D1D";
+}
+
+export default function Airquality() {
+  const maxAqi = 500;
+  const clampedAqi = Math.max(0, Number(Data?.aqi) || 0);
+  const percentage = Math.min(100, (clampedAqi / maxAqi) * 100);
+  const chartColor = getAqiColor(clampedAqi, Data?.status, aqiLevels);
+
+  const options = useMemo(
+    () => ({
+      chart: {
+        type: "radialBar",
+        sparkline: { enabled: true },
+      },
+      colors: [chartColor],
+      plotOptions: {
+        radialBar: {
+          startAngle: 0,
+          endAngle: 360,
+          hollow: {
+            size: "68%",
+            background: "transparent",
+          },
+          track: {
+            show: true,
+            background: "rgba(255, 255, 255, 0.08)",
+            strokeWidth: "100%",
+          },
+          dataLabels: {
+            show: true,
+            name: {
+              show: true,
+              offsetY: 22,
+              color: "#94A3B8",
+              fontSize: "14px",
+              fontWeight: 600,
+            },
+            value: {
+              show: true,
+              offsetY: -8,
+              color: "#FFFFFF",
+              fontSize: "34px",
+              fontWeight: 700,
+              formatter: () => `${Math.round(clampedAqi)}`,
+            },
+          },
+        },
+      },
+      stroke: {
+        lineCap: "butt",
+      },
+      labels: ["AQI"],
+    }),
+    [chartColor, clampedAqi]
+  );
+
+  return (
+    <div className="air-quality-mainCard">
+      <div className="airQuality-page-header">
+        <div className="page-title">
+          <Leaf size={20} fill="green" />
+          <span>
+            <h2>Air Quality</h2>
+          </span>
+        </div>
+        <p className="headnote">
+          Monito Air Quality and Understand your Environment
+        </p>
+        <div className="location">
+          <MapPin size={20} fill="blue" />
+          <span>{Data.location}</span>
+        </div>
+      </div>
+
+      <div className="Monitor">
+        <div style={{ width: 170, height: 170 }}>
+          <Chart
+            options={options}
+            series={[percentage]}
+            type="radialBar"
+            height={170}
+            width={170}
+          />
+        </div>
+        {Data.status && <p className="aqi-status">{Data.status}</p>}
+        {Data.advice && <p className="aqi-advice">{Data.advice}</p>}
+        {Data.lastUpdated && (
+          <span className="aqi-updated">Updated: {Data.lastUpdated}</span>
+        )}
+      </div>
+    </div>
+  );
+}
