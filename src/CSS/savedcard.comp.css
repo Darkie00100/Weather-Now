@@ -1,0 +1,59 @@
+/* Put this on the parent wrapper around all <Savedcard /> items */
+.saved-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.saved-location-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #25294a;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-city {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.card-temp {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-data {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: #1c1f37;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-data p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .saved-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}

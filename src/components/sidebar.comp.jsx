@@ -16,7 +16,7 @@ function Sidebar() {
         {name:"Saved Location",icon:Heart,path:"/saved"},
         {name:"Calendar",icon:Calendar,path:"/calendar"},
         {name:"Air Quality",icon:Wind,path:"/air-quality"},
-        {name:"Settings",icon:Settings,path:"/settings"}
+        //{name:"Settings",icon:Settings,path:"/settings"}
     ]
 
   return (

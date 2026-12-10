@@ -1,0 +1,9 @@
+.weather-map-page{
+    background-color: #1c1f37;
+    width:1000px;
+    height: 600px;
+    max-width: 100%;
+    margin-top: 25px;
+    border-radius: 50px;
+    font-family: sans-serif;
+}
