@@ -1,57 +1,67 @@
-const now = new Date();
 
-export const data = {
-    city:"Bengaluru",
-    country:"India",
-    temprature:24,
-    condition:"Partly Cloud",
-    feelsLike:26,
-    humidity:68,
-    windspeed:12,
-    pressure:1012,
-    visibility:10,
 
-    year:now.getFullYear(),
-    month: now.getMonth()+1,
-    day: now.getDay(),
-    hour: now.getHours(),
-    minutes: now.getMinutes(),
-    second: now.getSeconds()
+async function  fetchdata (latitude,longitude)  {
+    const url = `https://api.open-meteo.com/v1/forecast?
+latitude=${latitude}
+&longitude=${longitude}
+&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure,visibility
+&hourly=temperature_2m,precipitation_probability
+&daily=weather_code,temperature_2m_max,temperature_2m_min
+&timezone=auto`;
 
-};
-export const chartdata=[
-    {time:"6AM",temp:21},
-    {time:"10AM",temp:26},
-    {time:"1PM",temp:30},
-    {time:"5PM",temp:24},
-    {time:"9PM",temp:19},
-    {time:"11PM",temp:16},
-    
-]
+    try {
+       const response =  await fetch(url);
+       if(!response.ok){
+        throw new Error("HTTP code error")
+       }
+        const data = await response.json()
+        return data
+    } catch (error) {
+        console.log("Error:",error)
+        
+    }
+}
 
-export const hourlyData = [
-  { time: "12AM", temp: 15.5 },
-  { time: "1AM", temp: 14.9 },
-  { time: "2AM", temp: 14.6 },
-  { time: "3AM", temp: 14.5 },
-  { time: "4AM", temp: 14.5 },
-  { time: "5AM", temp: 17.3 },
-  { time: "6AM", temp: 21 },
-  { time: "7AM", temp: 22.6 },
-  { time: "8AM", temp: 23.8 },
-  { time: "9AM", temp: 24.8 },
-  { time: "10AM", temp: 26 },
-  { time: "11AM", temp: 27.6 },
-  { time: "12PM", temp: 29.3 },
-  { time: "1PM", temp: 30 },
-  { time: "2PM", temp: 29.3 },
-  { time: "3PM", temp: 27.7 },
-  { time: "4PM", temp: 25.7 },
-  { time: "5PM", temp: 24 },
-  { time: "6PM", temp: 22.7 },
-  { time: "7PM", temp: 21.5 },
-  { time: "8PM", temp: 20.3 },
-  { time: "9PM", temp: 19 },
-  { time: "10PM", temp: 17.3 },
-  { time: "11PM", temp: 16 },
-];
+ let latitude, longitude;
+ 
+ async function getCoordinates(city) {
+    try {
+        const cordinateurl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=5&language=en&format=json`
+    const response = await fetch(cordinateurl);
+    if(!response.ok){
+        throw new Error("http code Error");
+    }
+    const result = await response.json();
+   // console.log("Geocoding response:", result);
+    if (!result.results || result.results.length === 0) {
+    throw new Error("City not found");
+}
+//console.log(result);
+ return{    
+latitude : result.results[0].latitude,
+longitude : result.results[0].longitude,
+city: result.results[0].name,
+country: result.results[0].country
+}
+    } catch (error) {
+        console.log("Error:",error);
+        throw error;
+    }
+}
+ 
+async function main(City) {
+    const coordinates = await getCoordinates(City);
+
+     const weather = await fetchdata(
+        coordinates.latitude,
+        coordinates.longitude
+    );
+
+    return{ weather,
+        coordinates
+    };
+}
+ 
+
+
+export default main;

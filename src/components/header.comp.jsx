@@ -1,41 +1,49 @@
-import { MapPin,
+import { useContext, useState } from "react";
+import { CityContext } from "./context.comp";
+
+import {
+    MapPin,
     Moon,
-    Sun,
     Bell,
     CloudSun
 } from "lucide-react";
 
-export default function Header(){
-    return(
+export default function Header() {
+
+    const { city, setCity } = useContext(CityContext);
+    const [input, setInput] = useState("");
+
+    function handleSearch(e) {
+        e.preventDefault();
+
+        if (input.trim()) {
+            setCity(input.trim());
+            setInput("");
+        }
+    }
+
+    return (
         <nav className="header">
+
             <div className="location-box">
-                <MapPin size={15}/>
-                <span> Benglore,India</span>
+                <MapPin size={15} />
+                <span>{city}, India</span>
             </div>
+
             <div className="header-mid">
-                <input
-              type="text"
-              placeholder="Search your city"
-              className="searchbar"
-            />
+                <form onSubmit={handleSearch}>
+                    <input
+                        type="text"
+                        placeholder="Search your city"
+                        className="searchbar"
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                    />
+                </form>
             </div>
-            <div className="tables">
-             <p>Daily</p>
-             <p>Weekly</p>
-            </div>
-            <div className="toggle">
-                    <span>Dark </span>
-                <Moon 
-                size={15}
-                fill="#facc15" 
-                />
-                </div>
-             <div className="corner-icons">
-                <Bell
-                fill="#ffffff"/>
-                <CloudSun
-                fill="#facc15" />
-            </div> 
+
+            {/* Keep your remaining header elements here */}
+
         </nav>
-    )
+    );
 }

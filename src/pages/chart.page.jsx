@@ -8,7 +8,9 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
-import { hourlyData } from "../data/weather.data";
+import { useContext, useState, useEffect } from "react";
+import { CityContext } from "../components/context.comp";
+import getweatherData from "../data/main.data.js";
 
 function getFormattedHour(hour) {
   if (hour < 0 || hour > 23) return null;
@@ -26,6 +28,48 @@ function getTempByHour(data, targetHour) {
  
 
 export default function Charts() {
+
+  const { city } = useContext(CityContext);
+
+    const [weather, setWeather] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+
+        async function fetchWeather() {
+            try {
+                setLoading(true);
+                setError("");
+
+                const result = await getweatherData(city);
+
+                if (!result) {
+                    throw new Error("Weather data not available");
+                }
+
+                setWeather(result);
+
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchWeather();
+
+    }, [city]);
+
+    if (loading) return <p>Loading weather...</p>;
+
+    if (error) return <p>{error}</p>;
+
+    if (!weather) return null;
+
+    const { data, chartdata, hourlyData } = weather;
+
+
   const now = new Date();
   const hour = now.getHours();
   const currentHour = getFormattedHour(hour);
