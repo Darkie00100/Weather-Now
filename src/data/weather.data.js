@@ -1,30 +1,36 @@
 
 
-async function  fetchdata (latitude,longitude)  {
-    const url = `https://api.open-meteo.com/v1/forecast?
-latitude=${latitude}
-&longitude=${longitude}
-&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure,visibility
-&hourly=temperature_2m,precipitation_probability
-&daily=weather_code,temperature_2m_max,temperature_2m_min
-&timezone=auto`;
+async function fetchdata(latitude, longitude) {
+    const url = new URL("https://api.open-meteo.com/v1/forecast");
+
+    url.search = new URLSearchParams({
+        latitude,
+        longitude,
+        current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure,visibility",
+        hourly: "temperature_2m,precipitation_probability",
+        daily: "weather_code,temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,wind_speed_10m_max,precipitation_probability_max",
+        forecast_days: "7",
+        timezone: "auto"
+    });
 
     try {
-       const response =  await fetch(url);
-       if(!response.ok){
-        throw new Error("HTTP code error")
-       }
-        const data = await response.json()
-        return data
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("HTTP code error");
+        }
+
+        return await response.json();
+
     } catch (error) {
-        console.log("Error:",error)
-        
+        console.log("Error:", error);
+        throw error;
     }
 }
 
  let latitude, longitude;
  
- async function getCoordinates(city) {
+ export async function getCoordinates(city) {
     try {
         const cordinateurl = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=5&language=en&format=json`
     const response = await fetch(cordinateurl);

@@ -3,6 +3,7 @@ import "../CSS/savedLocation.page.css";
 import Savedcard from "../components/saved.cpm";
 import { initialSavedLocations } from "../data/savedlocation.data";
 import { useEffect, useState } from "react";
+import getweatherData from "../data/main.data.js";
 
 const STORAGE_KEY = "weather_app_saved_locations_v1";
 
@@ -20,16 +21,12 @@ export default function Saved() {
 
   const [newLocation, setNewLocation] = useState("");
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedLocations));
-    } catch {
-      // Ignore quota/storage errors
-      return "Error while saving Location";
-    }
-  }, [savedLocations]);
+    //const [weather, setWeather] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
 
-  function handleAddLocation(event) {
+    
+ async function handleAddLocation(event) {
     event.preventDefault();
     const trimmed = newLocation.trim();
     if (!trimmed) return;
@@ -37,32 +34,67 @@ export default function Saved() {
     const alreadyExists = savedLocations.some(
       (item) => item.city.toLowerCase() === trimmed.toLowerCase()
     );
-
+    if (alreadyExists) {
+    setError("Location already saved!");
+    return;
+}
     if (!alreadyExists) {
       const nextId =
         savedLocations.length > 0
           ? Math.max(...savedLocations.map((loc) => loc.id)) + 1
           : 1;
 
+          try {
+        setLoading(true);
+        setError("");
+
+        const result = await getweatherData(trimmed);
+
+        if (!result) {
+            throw new Error("Weather data not available");
+        }
+        
+        const { data } = result;
+
       setSavedLocations((prev) => [
         ...prev,
         {
           id: nextId,
-          city: trimmed,
-          country: "India",
-          temperature: 25,
-          condition: "Clear",
-          icon: "sun",
-          humidity: 60,
-          windSpeed: 10,
+          city: data.city,
+          country: data.country,
+          temperature: data.temprature,
+          condition: data.condition,
+          //icon: "sun",
+          humidity: data.humidity,
+          windSpeed: data.windspeed,
           high: 28,
           low: 20,
-        },
+        }
+        
       ]);
+      setNewLocation("")
     }
-    setNewLocation("");
-  }
-
+    catch (err) {
+        setError(err.message);
+    } finally {
+        setLoading(false);
+    }    
+  }}
+      function removeCity(id) {
+    setSavedLocations((prev) =>
+        prev.filter((city) => city.id !== id)
+    );
+}
+useEffect(() => {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(savedLocations)
+        );
+    } catch (err) {
+        console.error("Error saving locations:", err);
+    }
+}, [savedLocations]);
   return (
     <div className="saved-location">
       <div className="page-header">
@@ -94,13 +126,16 @@ export default function Saved() {
           <button type="submit" className="add">
             Add
           </button>
-          {savedLocations.city}
+          
         </form>
 
-        
+          {loading && <p>Loading weather...</p>}
+          {error && <p>{error}</p>}
+
           {savedLocations.map((item) => (
             <Savedcard
-                key={item.city}
+                key={item.id}
+                id={item.id}
                 city={item.city}
                 temperature={item.temperature}
                 condition={item.condition}
@@ -108,6 +143,8 @@ export default function Saved() {
                 windSpeed={item.windSpeed}
                 high={item.high}
                 low = {item.low}
+                onDelete={removeCity}
+
             />
           ))}
         

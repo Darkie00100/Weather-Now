@@ -1,66 +1,82 @@
+import "../CSS/calender.page.css";
+import { useContext, useState, useEffect } from "react";
+import { CityContext } from "./context.comp";
+import getweatherData from "../data/main.data.js";
+import weatherIcons from "../data/weatherIcon";
 
-import { calendarData } from "../data/calender.data";
-import "../CSS/calender.page.css"
 function CalendarGrid() {
+    const { city } = useContext(CityContext);
 
-    const year = new Date().getFullYear();
-    const month = new Date().getMonth();
+    const [weather, setWeather] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    // Find the weekday of the first date
-    const firstDay = new Date(year, month, 1).getDay();
+    useEffect(() => {
+        async function fetchWeather() {
+            try {
+                setLoading(true);
+                setError("");
 
-    // Find total days in the month
-    const totalDays = new Date(year, month + 1, 0).getDate();
+                const result = await getweatherData(city);
 
-    // Generate all dates
-    const days = Array.from(
-        { length: totalDays },
-        (_, index) => index + 1
-    );
-    //const days = [];
-// for (let i = 0; i < totalDays; i++) {
-//   days.push(i + 1);
-// } used to create an arrays with total number of days 1 t0 28/29/30/31
-    // Weekday names
-    const weekdays = [
-        "Sun", "Mon", "Tue",
-        "Wed", "Thu", "Fri", "Sat"
-    ];
+                if (!result) {
+                    throw new Error("Weather data not available");
+                }
+
+                setWeather(result);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        fetchWeather();
+    }, [city]);
+
+    if (loading) return <p>Loading weather...</p>;
+    if (error) return <p>{error}</p>;
+    if (!weather) return null;
+
+    const { calendarData } = weather;
+
+    function getWeatherIcon(condition) {
+        return weatherIcons[condition] || "🌡️";
+    }
 
     return (
         <div className="calendar-container">
 
-            <div className="weekdays">
-                {weekdays.map((day) => (
-                    <div key={day}>{day}</div>
-                ))}
-            </div>
-
             <div className="calendar-grid">
 
-                {/* Empty spaces */}
-                {Array.from({ length: firstDay }).map((_, index) => (
-                    <div key={`empty-${index}`}></div>
-                ))}
+                {calendarData.map((item) => {
 
-                {/* Actual dates */}
-                {days.map((day) => {
-
-                    const weather = calendarData.find(
-                        (item) => item.date === day
-                    );
+                    const date = new Date(item.date + "T00:00:00");
 
                     return (
-                        <div className="day-card" key={day}>
-                            <span>{day}</span>
+                        <div className="day-card" key={item.date}>
 
-                            {weather && (
-                                <>
-                                    <h2>{weather.icon}</h2>
-                                    <p>{weather.maxTemp}°C</p>
-                                    <small>{weather.condition}</small>
-                                </>
-                            )}
+                            <span>
+                                {date.toLocaleDateString("en-US", {
+                                    weekday: "short",
+                                    day: "numeric"
+                                })}
+                            </span>
+
+                            <h2>{getWeatherIcon(item.condition)}</h2>
+
+                            <p>{item.maxTemp}°C</p>
+
+                            <small>{item.condition}</small>
+
+                            <p>Low: {item.minTemp}°C</p>
+
+                            <p>Humidity: {item.humidity}%</p>
+
+                            <p>Wind: {item.windSpeed} km/h</p>
+
+                            <p>Rain: {item.rainChance ?? "N/A"}%</p>
+
                         </div>
                     );
                 })}

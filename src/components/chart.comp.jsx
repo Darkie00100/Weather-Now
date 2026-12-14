@@ -57,8 +57,10 @@ export default function HourlyTempChart() {
     <div className="weather-chart-card">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={chartdata}>
-          <CartesianGrid strokeDasharray="4 4" stroke="rgba(255, 255, 255, 0.2)" />
-          <XAxis dataKey="time" stroke="#cbd5e1" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.2)" />
+          <XAxis dataKey="time" 
+            
+          stroke="#cbd5e1" />
           <YAxis unit="°C" stroke="#cbd5e1" />
           <Tooltip />
           <Line

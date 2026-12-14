@@ -55,8 +55,11 @@ export default function Herocard() {
 
     if (!weather) return null;
 
-    const { data, chartdata, hourlyData } = weather;
+    const { data, chartdata } = weather;
 
+    const now = new Date();
+    const minutes = now.getMinutes();
+    const second = now.getSeconds();
     return (
         <div className="maincard">
 
@@ -78,14 +81,14 @@ export default function Herocard() {
                 <hr />
 
                 <div className="dateTime">
-                    <div className="date">
+                    <div className="date"> 
                         <Calendar />
                         <span>{data.day}/{data.month}/{data.year}</span>
                     </div>
 
                     <div className="time">
                         <Clock />
-                        <span>{data.hour}:{data.minutes}:{data.second}</span>
+                        <span>{data.hour}:{minutes}:{second}</span>
                     </div>
                 </div>
             </div>

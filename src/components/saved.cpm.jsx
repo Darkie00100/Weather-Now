@@ -2,6 +2,7 @@ import "../CSS/savedcard.comp.css";
 import { Bookmark } from "lucide-react";
 
 export default function Savedcard({
+  id,
   city,
   country,
   temperature,
@@ -10,6 +11,7 @@ export default function Savedcard({
   windSpeed,
   high,
   low,
+  onDelete
 }) {
   return (
     <div className="saved-location-card">
@@ -31,6 +33,8 @@ export default function Savedcard({
         <p>
           High / Low: {high}° / {low}°
         </p>
+        <button onClick={()=>onDelete(id)}
+          className="remove-city"> Remove City</button>
       </div>
     </div>
   );

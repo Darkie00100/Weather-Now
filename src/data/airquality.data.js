@@ -1,56 +1,3 @@
-export const Data = {
-    aqi: 78,
-    status: "Moderate",
-    location: "Bengaluru",
-    lastUpdated: "Today, 10:30 AM",
-    advice: "Air quality is acceptable. Sensitive people should limit prolonged outdoor activities.",
-};
-
-export const pollutants = [
-    {
-        name: "PM2.5",
-        value: 24,
-        unit: "µg/m³",
-        status: "Moderate",
-        description: "Fine particulate matter"
-    },
-    {
-        name: "PM10",
-        value: 48,
-        unit: "µg/m³",
-        status: "Good",
-        description: "Coarse particulate matter"
-    },
-    {
-        name: "CO",
-        value: 0.8,
-        unit: "mg/m³",
-        status: "Good",
-        description: "Carbon monoxide"
-    },
-    {
-        name: "NO₂",
-        value: 18,
-        unit: "µg/m³",
-        status: "Good",
-        description: "Nitrogen dioxide"
-    },
-    {
-        name: "SO₂",
-        value: 7,
-        unit: "µg/m³",
-        status: "Good",
-        description: "Sulfur dioxide"
-    },
-    {
-        name: "O₃",
-        value: 65,
-        unit: "µg/m³",
-        status: "Moderate",
-        description: "Ground-level ozone"
-    }
-];
-
 export const aqiLevels = [
     { level: "Good", range: "0–50", color: "#22C55E" },
     { level: "Moderate", range: "51–100", color: "#EAB308" },
@@ -59,14 +6,55 @@ export const aqiLevels = [
     { level: "Severe", range: "201–300", color: "#A855F7" },
     { level: "Hazardous", range: "301–500", color: "#7F1D1D" }
 ];
-export const aqiColorArray = aqiLevels.map((item)=>item.color);
-//export const aqiColors = aqiLevels.map((item) => item.color);
-export const weeklyAQI = [
-    { day: "Mon", aqi: 65 },
-    { day: "Tue", aqi: 72 },
-    { day: "Wed", aqi: 58 },
-    { day: "Thu", aqi: 90 },
-    { day: "Fri", aqi: 82 },
-    { day: "Sat", aqi: 70 },
-    { day: "Sun", aqi: 78 }
-];
+
+export const aqiColorArray = aqiLevels.map(
+    (item) => item.color
+);
+
+
+// Determine AQI status
+export function getAQIStatus(aqi) {
+
+    if (aqi == null || !Number.isFinite(Number(aqi))) {
+        return "Unavailable";
+    }
+
+    if (aqi <= 50) return "Good";
+    if (aqi <= 100) return "Moderate";
+    if (aqi <= 150) return "Poor";
+    if (aqi <= 200) return "Unhealthy";
+    if (aqi <= 300) return "Severe";
+
+    return "Hazardous";
+}
+
+
+// Generate health advice
+export function getAQIAdvice(aqi) {
+
+    if (aqi == null || !Number.isFinite(Number(aqi))) {
+        return "Air quality information is currently unavailable.";
+    }
+
+    if (aqi <= 50) {
+        return "Air quality is good. Enjoy your outdoor activities.";
+    }
+
+    if (aqi <= 100) {
+        return "Air quality is acceptable. Sensitive people should limit prolonged outdoor activities.";
+    }
+
+    if (aqi <= 150) {
+        return "Sensitive groups may experience health effects. Reduce prolonged outdoor activities.";
+    }
+
+    if (aqi <= 200) {
+        return "Everyone may begin to experience health effects. Limit outdoor activities.";
+    }
+
+    if (aqi <= 300) {
+        return "Health alert! Avoid prolonged outdoor activities.";
+    }
+
+    return "Health emergency! Avoid outdoor exposure.";
+}

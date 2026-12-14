@@ -1,5 +1,33 @@
 import main from "./weather.data";
 
+function getWeatherCondition(code) {
+    const conditions = {
+        0: "Clear Sky",
+        1: "Mainly Clear",
+        2: "Partly Cloudy",
+        3: "Overcast",
+        45: "Fog",
+        48: "Rime Fog",
+        51: "Light Drizzle",
+        53: "Moderate Drizzle",
+        55: "Dense Drizzle",
+        61: "Light Rain",
+        63: "Moderate Rain",
+        65: "Heavy Rain",
+        71: "Light Snow",
+        73: "Moderate Snow",
+        75: "Heavy Snow",
+        80: "Rain Showers",
+        81: "Moderate Rain Showers",
+        82: "Heavy Rain Showers",
+        95: "Thunderstorm",
+        96: "Thunderstorm with Hail",
+        99: "Heavy Thunderstorm"
+    };
+
+    return conditions[code] || "Unknown";
+}
+
 async function  getweatherData(city) {
     const result = await main(city);
     const weather = result.weather;
@@ -7,10 +35,10 @@ async function  getweatherData(city) {
 
     const now = new Date(weather.current.time);
 const data = {
-    city: cityinfo.name,
+    city: cityinfo.city,
     country:cityinfo.country,
     temprature:weather.current.temperature_2m,
-    condition:"Partly Cloud",
+    condition: getWeatherCondition(weather.current.weather_code),
     feelsLike:weather.current.apparent_temperature,
     humidity:weather.current.relative_humidity_2m,
     windspeed:weather.current.wind_speed_10m,
@@ -26,23 +54,23 @@ const data = {
 
 };
 
-const selectedHours = [6, 10, 13, 17, 21, 23];
+const selectedHours = [6, 11, 14, 19, 23];
+const targetDate = (weather.current?.time || weather.hourly.time[0] || "").slice(0, 10);
 
- const chartdata = weather.hourly.time
-    .map((time,index)=>{
-        const date = new Date(time)
-        const hour = date.getHours()
-        return{
-            hour,
-            time: date.toLocaleTimeString("en-US", {
-                hour: "2-digit",
-                hour12: true
-            }),
-            temp:weather.hourly.temperature_2m[index] 
-            //weather.hourly.temperature_2m[index]
-        }
-    }).filter(item=>selectedHours.includes(item.hour))
-    .filter(item=>item.hour>=0)
+const chartdata = weather.hourly.time
+  .map((time, index) => {
+    const date = new Date(time);
+    const hour = date.getHours();
+
+    return {
+      dateStr: String(time).slice(0, 10),
+      hour,
+      time: `${hour % 12 || 12} ${hour < 12 ? "AM" : "PM"}`,
+      temp: weather.hourly.temperature_2m[index],
+    };
+  })
+  .filter((item) => item.dateStr === targetDate && selectedHours.includes(item.hour))
+  .map(({ hour, time, temp }) => ({ hour, time, temp }));
 
         const today = weather.current.time.slice(0, 10);
 
@@ -64,10 +92,32 @@ const hourlyData = weather.hourly.time
   .filter((item) => item.dateStr === today)
   .map(({ time, temp }) => ({ time, temp }));
 
-return { data, chartdata, hourlyData 
-    
-};
+  const calendarData = weather.daily.time.map((date, index) => {
 
+    const condition = getWeatherCondition(
+        weather.daily.weather_code[index]
+    );
+
+    return {
+        date: date,
+        day: new Date(date).toLocaleDateString("en-US", {
+            weekday: "short"
+        }),
+        condition: condition,
+        maxTemp: weather.daily.temperature_2m_max[index],
+        minTemp: weather.daily.temperature_2m_min[index],
+        humidity: weather.daily.relative_humidity_2m_mean[index],
+        windSpeed: weather.daily.wind_speed_10m_max[index],
+        rainChance: weather.daily.precipitation_probability_max[index]
+    };
+});
+
+return {
+    data,
+    chartdata,
+    hourlyData,
+    calendarData
+};
 }
 export default getweatherData;
 

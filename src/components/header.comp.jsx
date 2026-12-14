@@ -27,7 +27,7 @@ export default function Header() {
 
             <div className="location-box">
                 <MapPin size={15} />
-                <span>{city}, India</span>
+                <span>{city}</span>
             </div>
 
             <div className="header-mid">
